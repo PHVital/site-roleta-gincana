@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gincana Igreja - Responsivo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🎡 GINCANA 🎡</h1>
+    </header>
+
+    <main class="container">
+        <section class="slots-grid">
+            <div class="slot-card">
+                <h3>COLUNA</h3>
+                <div class="window"><ul id="lista-fileira" class="slot-list"></ul></div>
+                <button onclick="girarSlot('fileira')">SORTEAR</button>
+            </div>
+
+            <div class="slot-card">
+                <h3>BANCO</h3>
+                <div class="window"><ul id="lista-banco" class="slot-list"></ul></div>
+                <button onclick="girarSlot('banco')">SORTEAR</button>
+            </div>
+
+            <div class="slot-card">
+                <h3>PERFIL</h3>
+                <div class="window"><ul id="lista-perfil" class="slot-list"></ul></div>
+                <button onclick="girarSlot('perfil')">SORTEAR</button>
+            </div>
+        </section>
+
+        <section class="action-area">
+            <button id="btn-pergunta" class="btn-main" onclick="gerarPergunta()">PERGUNTA</button>
+        </section>
+    </main>
+
+    <div id="modal-pergunta" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal()">&times;</span>
+            <div id="pergunta-header"></div>
+            <div id="pergunta-corpo"></div>
+            
+            <button id="btn-revelar" onclick="revelarResposta()">REVELAR RESPOSTA</button>
+            
+            <div id="area-resposta" class="hidden">
+                <div class="res-box">
+                    <p id="texto-resposta"></p>
+                    <small id="ref-biblica"></small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contador-perguntas" style="margin-top: 10px; font-size: 0.9rem; color: #4ecca3;">
+        Carregando perguntas...
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
